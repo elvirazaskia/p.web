@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio | Elvira Zaskia Qurotul A'yun</title>
+  <meta name="description" content="Portofolio pribadi Elvira Zaskia Qurotul A'yun — Web Developer & Network Engineering Student.">
+  <meta name="author" content="Elvira Zaskia Qurotul A'yun">
+  <meta name="theme-color" content="#070713">
+
+  <!-- Font modern dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Ikon FontAwesome via CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- CSS eksternal -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Latar belakang mesh gradient -->
+  <div class="mesh" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="grid-overlay"></span>
+  </div>
+
+  <a class="skip-link" href="#home">Lewati ke konten utama</a>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Kembali ke Home">
+        <span class="brand-mark"><i id="brandIcon" class="fa-solid fa-code"></i></span>
+        <span class="brand-text" id="brandText">Elvira</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama"></nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti tema terang atau gelap">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navLinks">
+          <i class="fa-solid fa-bars" id="menuIcon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 1. HOME / HERO ================= -->
+    <section class="section hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-greeting" id="heroGreeting"></p>
+          <h1 class="hero-name" id="heroName"></h1>
+          <p class="hero-role">
+            <span id="rolePrefix"></span>
+            <span class="typed-wrap"><span class="typed" id="typedRole"></span><span class="caret" aria-hidden="true"></span></span>
+          </p>
+          <p class="hero-desc" id="heroDesc"></p>
+          <div class="hero-actions" id="heroActions"></div>
+          <div class="hero-mini-stats" id="heroMiniStats"></div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="orb-glow" aria-hidden="true"></div>
+          <div class="hero-photo-card glass">
+            <img id="heroPhoto" src="data:," alt="Foto profil Elvira Zaskia Qurotul A'yun" loading="eager">
+          </div>
+          <div class="hero-chips" id="heroChips"></div>
+        </div>
+      </div>
+
+      <a class="scroll-hint" href="#about" aria-label="Gulir ke bagian About Me">
+        <span>Gulir</span>
+        <i class="fa-solid fa-arrow-down"></i>
+      </a>
+    </section>
+
+    <!-- ================= 2. ABOUT ME ================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section-head reveal" data-head="about"></header>
+
+        <div class="about-grid">
+          <div class="about-media reveal">
+            <div class="photo-frame">
+              <img id="aboutPhoto" src="data:," alt="Foto Elvira Zaskia Qurotul A'yun" loading="lazy">
+            </div>
+            <div class="about-float glass">
+              <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+              <span id="aboutBadge"></span>
+            </div>
+          </div>
+
+          <div class="about-body reveal">
+            <div class="about-text" id="aboutText"></div>
+            <ul class="about-info" id="aboutInfo"></ul>
+            <div class="about-tags" id="aboutTags"></div>
+            <a class="btn btn-primary" id="cvLink" href="#" download>
+              <i class="fa-solid fa-download" aria-hidden="true"></i> Unduh CV
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. SKILLS ================= -->
+    <section class="section" id="skills">
+      <div class="container">
+        <header class="section-head reveal" data-head="skills"></header>
+        <div class="skills-grid" id="skillsGrid"></div>
+        <p class="skills-note" id="skillsNote"></p>
+      </div>
+    </section>
+
+    <!-- ================= 4. EXPERIENCE ================= -->
+    <section class="section" id="experience">
+      <div class="container">
+        <header class="section-head reveal" data-head="experience"></header>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ================= 5. CERTIFICATES ================= -->
+    <section class="section" id="certificates">
+      <div class="container">
+        <header class="section-head reveal" data-head="certificates"></header>
+        <div class="cert-grid" id="certGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 6. GALLERY ================= -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <header class="section-head reveal" data-head="gallery"></header>
+        <div class="filter-bar" id="galleryFilter" role="group" aria-label="Filter galeri"></div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 7. CONTACT ================= -->
+    <section class="section" id="contact">
+      <div class="container">
+        <header class="section-head reveal" data-head="contact"></header>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <p class="contact-text" id="contactText"></p>
+            <ul class="contact-list" id="contactList"></ul>
+            <div class="social-list" id="socialList"></div>
+          </div>
+
+          <form class="contact-form glass reveal" id="contactForm" novalidate>
+            <div class="field">
+              <label for="name">Nama</label>
+              <input id="name" name="name" type="text" placeholder="Nama lengkap kamu" autocomplete="name">
+              <small class="field-error" data-error-for="name"></small>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="nama@email.com" autocomplete="email">
+              <small class="field-error" data-error-for="email"></small>
+            </div>
+
+            <div class="field">
+              <label for="subject">Subjek</label>
+              <input id="subject" name="subject" type="text" placeholder="Subjek pesan (opsional)">
+              <small class="field-error" data-error-for="subject"></small>
+            </div>
+
+            <div class="field">
+              <label for="message">Pesan</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tulis pesan atau tawaran kerja sama kamu di sini..."></textarea>
+              <small class="field-error" data-error-for="message"></small>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Kirim Pesan
+            </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p id="footerText"></p>
+      <div class="footer-socials" id="footerSocials"></div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Kembali ke atas">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- ================= MODAL / LIGHTBOX ================= -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card glass">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Tutup">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div class="modal-media">
+        <img id="modalImage" src="data:," alt="">
+      </div>
+      <div class="modal-body">
+        <span class="modal-tag" id="modalTag"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <ul class="modal-meta" id="modalMeta"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- config.js dulu, lalu script.js -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
