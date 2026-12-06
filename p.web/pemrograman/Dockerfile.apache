@@ -1,0 +1,12 @@
+FROM httpd:alpine
+
+LABEL maintainer="Elvira Zaskia Qurotul A'yun" \
+      description="Website portfolio statis disajikan dengan Apache HTTP Server"
+
+WORKDIR /usr/local/apache2/htdocs
+RUN rm -f index.html
+COPY index.html style.css config.js script.js ./
+
+EXPOSE 80
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD wget -qO- http://localhost/ > /dev/null || exit 1
